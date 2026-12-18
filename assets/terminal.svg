@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 268" width="820" height="268" role="img" aria-labelledby="title description">
+  <title id="title">Hey, I'm Kevin — Backend Engineer</title>
+  <desc id="description">Kevin designs and ships backend services that partners and customers depend on. He makes those services run faster and shortens the time it takes to build and ship changes.</desc>
+  <style>
+    .cursor {
+      animation: blink 1.4s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cursor { animation: none; }
+    }
+  </style>
+  <rect x="0.5" y="0.5" width="819" height="267" rx="10" fill="#171b23" stroke="#3d4752"/>
+  <path d="M 11 1 H 809 A 10 10 0 0 1 819 11 V 38 H 1 V 11 A 10 10 0 0 1 11 1 Z" fill="#252b33"/>
+  <circle cx="21" cy="19" r="5" fill="#dd8a7d"/>
+  <circle cx="38" cy="19" r="5" fill="#e1c078"/>
+  <circle cx="55" cy="19" r="5" fill="#8ac6a4"/>
+  <g font-family="SFMono-Regular, Consolas, 'Liberation Mono', monospace">
+    <text x="410" y="23" text-anchor="middle" fill="#b4c1ce" font-size="13">~/profile</text>
+    <text x="29" y="68" fill="#9adaad" font-size="16">kevin@kaajee ~$ whoami</text>
+    <text x="29" y="112" fill="#f6f8f8" font-size="37" font-weight="700" letter-spacing="-1.5">Hey, I'm Kevin.</text>
+    <text x="29" y="140" fill="#e5cb89" font-size="17" font-weight="600">Backend Engineer</text>
+    <text x="29" y="173" fill="#b4c0ce" font-size="15">I design and ship backend services that partners and customers depend on.</text>
+    <text x="29" y="195" fill="#b4c0ce" font-size="15">I make them run faster and shorten the time to build and ship changes.</text>
+    <text x="29" y="235" fill="#9adaad" font-size="15">$ echo "Let's build."</text>
+    <rect class="cursor" x="230" y="222" width="9" height="16" rx="1" fill="#9adaad"/>
+  </g>
+</svg>

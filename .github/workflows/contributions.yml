@@ -1,0 +1,65 @@
+name: Update contribution activity
+
+on:
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/contributions.yml
+      - scripts/update_contributions.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-assets
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7.0.1
+
+      - name: Generate contribution calendars
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >-
+          python3 scripts/update_contributions.py
+          --username "$GITHUB_REPOSITORY_OWNER"
+          --output-dir "$RUNNER_TEMP/profile-assets"
+
+      - name: Publish changed calendars
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=profile-assets
+
+          if git ls-remote --exit-code --heads origin "refs/heads/$branch" >/dev/null; then
+            git fetch --no-tags origin "refs/heads/$branch:refs/remotes/origin/$branch"
+            git switch --detach "refs/remotes/origin/$branch"
+          else
+            status=$?
+            if [[ "$status" != 2 ]]; then
+              exit "$status"
+            fi
+            git switch --orphan "$branch"
+          fi
+
+          install -m 0644 "$RUNNER_TEMP/profile-assets/contributions-light.svg" contributions-light.svg
+          install -m 0644 "$RUNNER_TEMP/profile-assets/contributions-dark.svg" contributions-dark.svg
+          git add contributions-light.svg contributions-dark.svg
+
+          if git diff --cached --quiet; then
+            echo 'Contribution calendars are already current.'
+            exit 0
+          fi
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update contribution calendars'
+          git push origin "HEAD:refs/heads/$branch"
