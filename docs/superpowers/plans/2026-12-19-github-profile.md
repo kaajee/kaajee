@@ -56,6 +56,6 @@
 
 ## Full verification
 
-- [ ] Run unit tests, inspect SVGs visually, check formatting and compare the final README to the original technology list.
-- [ ] Publish initial genuine chart assets to `profile-assets` before activating the README references.
-- [ ] Verify workflow execution and the live README/profile if authorized and remote access is available; otherwise record the precise activation blocker.
+- [x] Run unit tests, inspect SVGs visually, check formatting and compare the final README to the original technology list.
+- [x] Publish initial genuine chart assets to `profile-assets` before activating the README references.
+- [x] Verify workflow execution and the live README/profile if authorized and remote access is available; otherwise record the precise activation blocker.
