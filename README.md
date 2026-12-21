@@ -13,21 +13,21 @@ delivery: [Docker, Kubernetes, Terraform]
 
 ## `$ explore`
 
-<details>
+<details open>
   <summary><code>ls infrastructure/</code></summary>
 
   Microservices · AWS · GCP · Jenkins (CI/CD) · Ansible
 
 </details>
 
-<details>
+<details open>
   <summary><code>ls data-and-messaging/</code></summary>
 
   MySQL · OpenSearch · NSQ · RabbitMQ
 
 </details>
 
-<details>
+<details open>
   <summary><code>ls observability/</code></summary>
 
   Datadog · Grafana · Kibana · Sentry
